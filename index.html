@@ -1,0 +1,1032 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🍝 BUDOU GNOČI 🍝 - JÍDELNÍČEK CHALOUPKY 🏕️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --hot-pink: #ff00cc;
+      --electric-blue: #0000ff;
+      --lime: #00ff00;
+      --yellow: #ffff00;
+      --orange: #ff6600;
+      --red: #ff0000;
+      --purple: #9900ff;
+      --cyan: #00ffff;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive, fantasy;
+      background-color: #000080;
+      background-image:
+        repeating-linear-gradient(45deg, rgba(255,0,204,0.15) 0px, rgba(255,0,204,0.15) 10px, transparent 10px, transparent 20px),
+        repeating-linear-gradient(-45deg, rgba(0,255,0,0.1) 0px, rgba(0,255,0,0.1) 10px, transparent 10px, transparent 20px);
+      color: #ffff00;
+      overflow-x: hidden;
+      cursor: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'><text y='28' font-size='28'>🍝</text></svg>") 16 16, auto;
+    }
+
+    .site-header {
+      text-align: center;
+      padding: 10px 5px 5px;
+      background: linear-gradient(90deg, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #9900ff, #ff00cc, #ff0000);
+      background-size: 400% 100%;
+      animation: rainbowShift 3s linear infinite;
+      border-bottom: 6px dashed #00ffff;
+      border-top: 6px dashed #ff00cc;
+    }
+
+    @keyframes rainbowShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 400% 50%; }
+    }
+
+    .wordart-title {
+      font-size: clamp(2.5rem, 8vw, 5.5rem);
+      font-weight: 900;
+      font-family: 'Comic Neue', 'Comic Sans MS', Impact, cursive;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      line-height: 1.1;
+      color: #ffff00;
+      text-shadow: 3px 3px 0 #ff0000, 6px 6px 0 #ff6600, 9px 9px 0 #ff00cc, 12px 12px 0 #9900ff, -2px -2px 0 #00ffff, -4px -4px 0 #0000ff;
+      animation: titleWobble 1.5s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes titleWobble {
+      from { transform: rotate(-2deg) skewX(-3deg); }
+      to   { transform: rotate(2deg) skewX(3deg); }
+    }
+
+    .subtitle {
+      font-size: clamp(0.9rem, 3vw, 1.4rem);
+      color: #00ff00;
+      text-shadow: 2px 2px 0 #ff0000, -1px -1px 0 #0000ff;
+      margin: 4px 0 8px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .marquee-wrapper {
+      background: #000000;
+      border-top: 3px solid #00ff00;
+      border-bottom: 3px solid #ff00cc;
+      padding: 6px 0;
+      overflow: hidden;
+      white-space: nowrap;
+    }
+
+    .marquee-inner {
+      display: inline-block;
+      animation: marqueeScroll 18s linear infinite;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #00ff00;
+      text-shadow: 1px 1px 0 #ff0000;
+    }
+
+    @keyframes marqueeScroll {
+      from { transform: translateX(100vw); }
+      to   { transform: translateX(-100%); }
+    }
+
+    .video-section {
+      text-align: center;
+      padding: 18px 12px;
+      background: #110022;
+      border: 6px ridge #ff00cc;
+      margin: 14px auto;
+      max-width: 700px;
+      box-shadow: 8px 8px 0 #ffff00, 16px 16px 0 #ff0000;
+    }
+
+    .video-label {
+      font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+      font-weight: 900;
+      color: #ff00cc;
+      text-shadow: 2px 2px 0 #ffff00, -2px -2px 0 #00ffff;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      animation: blink 1s step-start infinite;
+    }
+
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50%       { opacity: 0; }
+    }
+
+    .video-link-btn {
+      display: inline-block;
+      padding: 14px 30px;
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+      font-size: clamp(1rem, 3vw, 1.6rem);
+      font-weight: 900;
+      text-decoration: none;
+      color: #000000;
+      background: linear-gradient(135deg, #ffff00 0%, #ff6600 50%, #ff00cc 100%);
+      border: 4px solid #00ff00;
+      box-shadow: 4px 4px 0 #0000ff, 8px 8px 0 #ff0000;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      transform: rotate(-1.5deg);
+      transition: transform 0.1s, box-shadow 0.1s;
+      margin-top: 6px;
+    }
+
+    .video-link-btn:hover {
+      transform: rotate(1.5deg) scale(1.07);
+      box-shadow: 2px 2px 0 #0000ff, 4px 4px 0 #ff0000;
+      background: linear-gradient(135deg, #00ffff 0%, #ff00cc 50%, #ffff00 100%);
+    }
+
+    .video-emoji-row { font-size: 2rem; margin-top: 10px; letter-spacing: 6px; }
+
+    .timetable-section { max-width: 1100px; margin: 0 auto 30px; padding: 0 8px; }
+
+    .timetable-heading {
+      text-align: center;
+      font-size: clamp(1.6rem, 5vw, 3rem);
+      font-weight: 900;
+      color: #00ffff;
+      text-shadow: 3px 3px 0 #ff0000, 6px 6px 0 #0000ff;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      margin: 18px 0 12px;
+      transform: rotate(-1deg);
+      display: block;
+    }
+
+    .days-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 14px;
+      padding: 8px 0 20px;
+    }
+
+    .day-card {
+      border: 5px solid;
+      padding: 0;
+      background: #000033;
+      box-shadow: 5px 5px 0 currentColor;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .day-card:nth-child(1) { border-color: #ff0000; color: #ff0000; }
+    .day-card:nth-child(2) { border-color: #ff6600; color: #ff6600; }
+    .day-card:nth-child(3) { border-color: #ffff00; color: #ffff00; }
+    .day-card:nth-child(4) { border-color: #00ff00; color: #00ff00; }
+    .day-card:nth-child(5) { border-color: #00ffff; color: #00ffff; }
+
+    .arrival-note {
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 5px 6px;
+      background: rgba(255,255,255,0.12);
+      color: #ffffff;
+      text-shadow: 1px 1px 0 #000;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+    }
+
+    .arrival-note.placeholder {
+      visibility: hidden;
+      border-bottom-color: transparent;
+      background: transparent;
+      animation: none;
+    }
+
+
+    .day-header {
+      text-align: center;
+      font-size: 1.15rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 8px 4px;
+      background: currentColor;
+      color: #000000 !important;
+      position: relative;
+    }
+
+    .day-header::after {
+      content: '';
+      display: block;
+      height: 3px;
+      background: repeating-linear-gradient(90deg, #000 0, #000 6px, transparent 6px, transparent 12px);
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+    }
+
+    .meal-slot {
+      border-bottom: 3px dashed rgba(255,255,255,0.2);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      height: 90px;
+      justify-content: flex-start;
+    }
+
+    .meal-slot:last-child { border-bottom: none; }
+
+    .meal-type {
+      font-size: 0.72rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: currentColor;
+      opacity: 0.9;
+      margin-bottom: 3px;
+    }
+
+    .meal-name {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.8);
+      min-height: 1.4em;
+    }
+
+    .meal-name.empty {
+      color: rgba(255,255,255,0.25);
+      font-style: italic;
+      font-size: 0.82rem;
+    }
+
+    .meal-icon { font-size: 1.1rem; margin-right: 4px; }
+
+    .deco-stars {
+      text-align: center;
+      font-size: 2rem;
+      letter-spacing: 8px;
+      padding: 6px 0;
+      animation: starPulse 2s ease-in-out infinite alternate;
+      display: inline-block;
+    }
+
+    @keyframes starPulse {
+      from { letter-spacing: 4px; }
+      to   { letter-spacing: 16px; }
+    }
+
+    .deco-bar { text-align: center; margin: 8px 0; }
+
+    footer {
+      text-align: center;
+      padding: 14px 8px;
+      background: #000000;
+      border-top: 6px solid #ff00cc;
+      font-size: 0.9rem;
+      color: #ff00cc;
+      text-shadow: 1px 1px 0 #ffff00;
+      font-weight: 700;
+    }
+
+    .floating-emoji {
+      position: fixed;
+      font-size: 2rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: floatUp 8s linear infinite;
+      opacity: 0.6;
+    }
+
+    .floating-emoji:nth-child(1) { left: 3%;  animation-delay: 0s;   animation-duration: 9s; }
+    .floating-emoji:nth-child(2) { left: 15%; animation-delay: 1.5s; animation-duration: 7s; }
+    .floating-emoji:nth-child(3) { left: 78%; animation-delay: 3s;   animation-duration: 10s; }
+    .floating-emoji:nth-child(4) { left: 91%; animation-delay: 0.7s; animation-duration: 6s; }
+    .floating-emoji:nth-child(5) { left: 55%; animation-delay: 4s;   animation-duration: 11s; }
+
+    @keyframes floatUp {
+      0%   { bottom: -60px; opacity: 0.6; transform: rotate(0deg); }
+      50%  { opacity: 0.8; transform: rotate(180deg); }
+      100% { bottom: 110vh; opacity: 0; transform: rotate(360deg); }
+    }
+
+    .visitor-counter {
+      text-align: center;
+      font-size: 0.85rem;
+      color: #ff6600;
+      text-shadow: 1px 1px 0 #000;
+      font-weight: 700;
+      margin: 8px 0;
+    }
+
+    .counter-display {
+      display: inline-block;
+      background: #000;
+      border: 2px inset #888;
+      color: #00ff00;
+      font-family: monospace;
+      font-size: 1.2rem;
+      padding: 2px 8px;
+      letter-spacing: 4px;
+    }
+
+    .under-construction {
+      text-align: center;
+      font-size: clamp(0.85rem, 2vw, 1.1rem);
+      color: #000;
+      background: repeating-linear-gradient(45deg, #ffff00 0, #ffff00 20px, #000000 20px, #000000 40px);
+      padding: 8px;
+      font-weight: 900;
+      letter-spacing: 2px;
+      margin: 10px 0;
+    }
+
+    @media (max-width: 600px) {
+      .days-grid { grid-template-columns: 1fr; }
+    }
+
+    /* ========== RECIPE BUTTON ========== */
+    .recipe-btn {
+      background: none;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: #ffffff;
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.8);
+      cursor: pointer;
+      text-align: left;
+      text-decoration: underline wavy #ff00cc;
+      transition: color 0.15s;
+      width: 100%;
+    }
+    .recipe-btn:hover {
+      color: #ffff00;
+      text-decoration: underline wavy #ffff00;
+    }
+
+    /* ========== MODAL OVERLAY ========== */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,50,0.85);
+      z-index: 100000;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 24px 12px;
+      overflow-y: auto;
+    }
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #000033;
+      border: 6px solid #ff00cc;
+      box-shadow: 8px 8px 0 #ffff00, 16px 16px 0 #ff0000;
+      max-width: 600px;
+      width: 100%;
+      position: relative;
+      padding: 0;
+      margin: auto;
+    }
+
+    .modal-title {
+      background: linear-gradient(90deg, #ff0000, #ff6600, #ffff00, #00ff00, #0000ff, #ff00cc, #ff0000);
+      background-size: 400% 100%;
+      animation: rainbowShift 3s linear infinite;
+      color: #000;
+      font-size: clamp(1rem, 3.5vw, 1.4rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      padding: 12px 16px;
+      text-align: center;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 6px;
+      right: 10px;
+      background: #ff0000;
+      color: #ffff00;
+      border: 3px solid #ffff00;
+      font-size: 1.4rem;
+      font-weight: 900;
+      font-family: inherit;
+      cursor: pointer;
+      padding: 0 8px 2px;
+      line-height: 1.4;
+      z-index: 10;
+    }
+    .modal-close:hover { background: #ffff00; color: #ff0000; }
+
+    .modal-body {
+      padding: 16px 18px;
+    }
+
+    .modal-source-link {
+      display: block;
+      text-align: center;
+      margin-bottom: 14px;
+      font-size: 0.85rem;
+      color: #00ffff;
+      text-decoration: underline;
+      font-weight: 700;
+    }
+    .modal-source-link:hover { color: #ff00cc; }
+
+    .modal-section-title {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #ffff00;
+      text-shadow: 1px 1px 0 #ff0000;
+      border-bottom: 3px dashed #ff00cc;
+      padding-bottom: 4px;
+      margin: 14px 0 8px;
+    }
+
+    .modal-ing-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    .modal-ing-list li {
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 700;
+      padding: 5px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .modal-ing-list li:last-child { border-bottom: none; }
+    .ing-amount {
+      color: #ff6600;
+      font-weight: 900;
+      white-space: nowrap;
+    }
+    .ing-note {
+      font-size: 0.78rem;
+      color: #aaaaaa;
+      font-weight: 400;
+      font-style: italic;
+    }
+    .modal-note {
+      font-size: 0.8rem;
+      color: #00ff00;
+      text-align: center;
+      margin-top: 12px;
+      font-style: italic;
+    }
+
+    /* ========== SHOPPING LIST BUTTON ========== */
+    .shopping-btn {
+      display: block;
+      margin: 14px auto 6px;
+      padding: 16px 32px;
+      font-family: 'Comic Neue', 'Comic Sans MS', cursive;
+      font-size: clamp(1.1rem, 3.5vw, 1.8rem);
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #000000;
+      background: linear-gradient(135deg, #00ff00 0%, #00ffff 50%, #ffff00 100%);
+      border: 5px solid #ff00cc;
+      box-shadow: 5px 5px 0 #ff0000, 10px 10px 0 #0000ff;
+      cursor: pointer;
+      transform: rotate(1deg);
+      transition: transform 0.15s, box-shadow 0.15s;
+      animation: shopPulse 2s ease-in-out infinite alternate;
+    }
+    .shopping-btn:hover {
+      transform: rotate(-1deg) scale(1.05);
+      box-shadow: 2px 2px 0 #ff0000, 4px 4px 0 #0000ff;
+    }
+    @keyframes shopPulse {
+      from { box-shadow: 5px 5px 0 #ff0000, 10px 10px 0 #0000ff; }
+      to   { box-shadow: 5px 5px 0 #ff00cc, 10px 10px 0 #ffff00; }
+    }
+
+    .shop-category {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: #00ffff;
+      text-shadow: 1px 1px 0 #0000ff;
+      border-bottom: 3px dashed #00ffff;
+      padding-bottom: 4px;
+      margin: 18px 0 8px;
+    }
+    .shop-note {
+      font-size: 0.75rem;
+      color: #888;
+      font-style: italic;
+      margin-left: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <div><span class="wordart-title">BUDOU&nbsp;GNOČI</span></div>
+    <div style="margin-top: 10px;">
+      <a href="https://youtube.com/shorts/9P34W6ORLug?is=HgOvMe6UEf4bAFLi" target="_blank" rel="noopener" style="color: #ffff00; font-size: 1.3rem; font-weight: 700; text-decoration: underline;">
+        https://youtube.com/shorts/9P34W6ORLug?is=HgOvMe6UEf4bAFLi
+      </a>
+    </div>
+  </header>
+
+
+  <section class="timetable-section">
+    <div class="deco-bar"><span class="deco-stars">★ ★ ★ ★ ★</span></div>
+    <span class="timetable-heading">📅 JÍDELNÍČEK 18.7 – 22.7 📅</span>
+
+    <div style="text-align:center; margin: 10px 0 16px;">
+      <button class="shopping-btn" onclick="openModal('modal-shopping')">
+        🛒 NÁKUPNÍ SEZNAM 🛒
+      </button>
+    </div>
+
+    <div class="days-grid">
+
+      <!-- SO 18.7 -->
+      <div class="day-card">
+        <div class="day-header">SO 18.7</div>
+        <div class="arrival-note">🚌 PŘÍJEZD! Vaříme až večeři 🚌</div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌅</span>Snídaně</div>
+          <div class="meal-name empty">— na cestě —</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍎</span>Přesnídávka</div>
+          <div class="meal-name empty">— na cestě —</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍽️</span>Oběd</div>
+          <div class="meal-name empty">— na cestě —</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍊</span>Svačina</div>
+          <div class="meal-name empty">— na cestě —</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌙</span>Večeře</div>
+          <div class="meal-name">
+            <button class="recipe-btn" onclick="openModal('modal-gnocchi')">🍝 Gnocchi se špenátem a kuřecím masem 📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- NE 19.7 -->
+      <div class="day-card">
+        <div class="day-header">NE 19.7</div>
+        <div class="arrival-note">🥾 PUŤÁK!!! 🥾</div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌅</span>Snídaně</div>
+          <div class="meal-name">🍞 Švédský stůl</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍎</span>Přesnídávka</div>
+          <div class="meal-name">🍫 Müsli tyčinka</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍽️</span>Oběd</div>
+          <div class="meal-name">🎒 Balíček</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍊</span>Svačina</div>
+          <div class="meal-name">🍏 Jablko + Tatranka</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌙</span>Večeře</div>
+          <div class="meal-name">
+            <button class="recipe-btn" onclick="openModal('modal-brambory')">🥔 Zapečené brambory 📋</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PO 20.7 -->
+      <div class="day-card">
+        <div class="day-header">PO 20.7</div>
+        <div class="arrival-note placeholder">&nbsp;</div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌅</span>Snídaně</div>
+          <div class="meal-name">🥣 Müsli + mlíko</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍎</span>Přesnídávka</div>
+          <div class="meal-name">
+            <button class="recipe-btn" onclick="openModal('modal-buchty')">🧁 Tvarohové buchty 📋</button>
+          </div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍽️</span>Oběd</div>
+          <div class="meal-name">
+            <button class="recipe-btn" onclick="openModal('modal-wrapy')">🌯 Wrapy s kuřecím a zeleninou 📋</button>
+          </div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍊</span>Svačina</div>
+          <div class="meal-name">🍦 Nanuky</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌙</span>Večeře</div>
+          <div class="meal-name">🔥 Táborák — buřty</div>
+        </div>
+      </div>
+
+      <!-- ÚT 21.7 -->
+      <div class="day-card">
+        <div class="day-header">ÚT 21.7</div>
+        <div class="arrival-note placeholder">&nbsp;</div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌅</span>Snídaně</div>
+          <div class="meal-name">
+            <button class="recipe-btn" onclick="openModal('modal-palacinky')">🥞 Palačinky + Švédský stůl + Kakao 📋</button>
+          </div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍎</span>Přesnídávka</div>
+          <div class="meal-name">🍓 Ovoce</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍽️</span>Oběd</div>
+          <div class="meal-name">
+            <button class="recipe-btn" onclick="openModal('modal-testoviny')">🍝 Těstoviny s červenou omáčkou ze zeleniny 📋</button>
+          </div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍊</span>Svačina</div>
+          <div class="meal-name">🥛 Jogurt</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌙</span>Večeře</div>
+          <div class="meal-name">🍔 Burgery</div>
+        </div>
+      </div>
+
+      <!-- ST 22.7 -->
+      <div class="day-card">
+        <div class="day-header">ST 22.7</div>
+        <div class="arrival-note">🏠 ODJEZD! 🏠</div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌅</span>Snídaně</div>
+          <div class="meal-name">🍳 Zbytky</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍎</span>Přesnídávka</div>
+          <div class="meal-name">🍫 Tyčinka</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍽️</span>Oběd</div>
+          <div class="meal-name">🌭 Hot dogy</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🍊</span>Svačina</div>
+          <div class="meal-name empty">— na cestě domů —</div>
+        </div>
+        <div class="meal-slot">
+          <div class="meal-type"><span class="meal-icon">🌙</span>Večeře</div>
+          <div class="meal-name empty">— na cestě domů —</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="deco-bar" style="margin-top:4px;">
+      <span class="deco-stars">🌟 🌟 🌟 🌟 🌟</span>
+    </div>
+  </section>
+
+  <footer>
+    <div>🍝 BUDOU GNOČI &copy; 2025 🍝</div>
+  </footer>
+
+  <script>
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    document.querySelectorAll('.modal-overlay').forEach(el => {
+      el.addEventListener('click', (e) => {
+        if (e.target === el) closeModal(el.id);
+      });
+    });
+  </script>
+
+  <!-- ========== MODAL: GNOCCHI ========== -->
+  <div class="modal-overlay" id="modal-gnocchi">
+    <div class="modal-box">
+      <div class="modal-title">🍝 Recept: Gnocchi se špenátem a kuřecím masem 🍝</div>
+      <button class="modal-close" onclick="closeModal('modal-gnocchi')">✖</button>
+      <div class="modal-body">
+        <a class="modal-source-link"
+           href="https://www.akcniceny.cz/magazin/kremove-syte-a-neodolatelne-recept-na-gnocchi-se-spenatem-a-kurecim-masem/"
+           target="_blank" rel="noopener">
+          🔗 Původní recept (3–4 porce) na akcniceny.cz
+        </a>
+
+        <div class="modal-section-title">🛒 Ingredience pro 33 lidí</div>
+        <ul class="modal-ing-list">
+          <li>
+            <span>Gnocchi</span>
+            <span class="ing-amount">4,1 kg</span>
+          </li>
+          <li>
+            <span>Kuřecí prsa</span>
+            <span class="ing-amount">17 ks</span>
+          </li>
+          <li>
+            <span>Mražený špenát <span class="ing-note">(místo čerstvého)</span></span>
+            <span class="ing-amount">1,65 kg</span>
+          </li>
+          <li>
+            <span>Smetana ke šlehání</span>
+            <span class="ing-amount">2,1 litru</span>
+          </li>
+          <li>
+            <span>Cibule</span>
+            <span class="ing-amount">9 ks</span>
+          </li>
+          <li>
+            <span>Česnek</span>
+            <span class="ing-amount">17 stroužků</span>
+          </li>
+          <li>
+            <span>Mozzarella <span class="ing-note">(místo parmazánu)</span></span>
+            <span class="ing-amount">415 g</span>
+          </li>
+          <li>
+            <span>Olivový olej</span>
+            <span class="ing-amount">17 lžic (~255 ml)</span>
+          </li>
+          <li>
+            <span>Sůl a pepř</span>
+            <span class="ing-amount">podle chuti</span>
+          </li>
+        </ul>
+
+        <p class="modal-note">📊 Přepočteno z receptu na 4 porce × 8,25 pro 33 lidí (24 dětí + 7 vedoucích + 2 kuchaři)</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ========== MODAL: BUCHTY ========== -->
+  <div class="modal-overlay" id="modal-buchty">
+    <div class="modal-box">
+      <div class="modal-title">🧁 Recept: Tvarohové buchty 🧁</div>
+      <button class="modal-close" onclick="closeModal('modal-buchty')">✖</button>
+      <div class="modal-body">
+        <a class="modal-source-link"
+           href="https://tehotnakucharka.cz/sladke/ceske-tvarohove-buchty"
+           target="_blank" rel="noopener">
+          🔗 Původní recept (12 ks) na tehotnakucharka.cz
+        </a>
+
+        <div class="modal-section-title">🛒 Ingredience pro ~54 kusů</div>
+        <ul class="modal-ing-list">
+          <li><span><strong>— TĚSTO —</strong></span><span class="ing-amount"></span></li>
+          <li><span>Čerstvé droždí</span><span class="ing-amount">135 g</span></li>
+          <li><span>Krupicový cukr</span><span class="ing-amount">400 g</span></li>
+          <li><span>Vlažné mléko</span><span class="ing-amount">1,1 litru</span></li>
+          <li><span>Hladká mouka</span><span class="ing-amount">2,25 kg</span></li>
+          <li><span>Žloutky</span><span class="ing-amount">9 ks</span></li>
+          <li><span>Rozpuštěné máslo</span><span class="ing-amount">450 g</span></li>
+          <li><span>Vanilkový cukr</span><span class="ing-amount">4–5 sáčků</span></li>
+          <li><span>Sůl</span><span class="ing-amount">velká špetka</span></li>
+          <li><span>Máslo na vymazání + potření</span><span class="ing-amount">~150 g</span></li>
+          <li><span><strong>— NÁPLŇ —</strong></span><span class="ing-amount"></span></li>
+          <li><span>Měkký tvaroh</span><span class="ing-amount">2,25 kg</span></li>
+          <li><span>Cukr</span><span class="ing-amount">~14 lžic</span></li>
+          <li><span>Vanilkový cukr</span><span class="ing-amount">4 sáčky</span></li>
+          <li><span>Žloutky</span><span class="ing-amount">9 ks</span></li>
+        </ul>
+        <p class="modal-note">📊 Přepočteno: originál 12 ks × 4,5 = 54 buchet</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: WRAPY ========== -->
+  <div class="modal-overlay" id="modal-wrapy">
+    <div class="modal-box">
+      <div class="modal-title">🌯 Recept: Wrapy s kuřecím a zeleninou 🌯</div>
+      <button class="modal-close" onclick="closeModal('modal-wrapy')">✖</button>
+      <div class="modal-body">
+        <div class="modal-section-title">🛒 Ingredience pro 37 lidí</div>
+        <ul class="modal-ing-list">
+          <li><span><strong>— NÁPLŇ —</strong></span><span class="ing-amount"></span></li>
+          <li><span>Kuřecí prsa</span><span class="ing-amount">~13 ks (cca 4 kg)</span></li>
+          <li><span>Ledový salát / mix salátů</span><span class="ing-amount">4 hlavy</span></li>
+          <li><span>Okurky</span><span class="ing-amount">5 ks</span></li>
+          <li><span>Rajčata</span><span class="ing-amount">10 ks</span></li>
+          <li><span>Papriky (různé barvy)</span><span class="ing-amount">6 ks</span></li>
+          <li><span>Cibule / jarní cibulka</span><span class="ing-amount">4 ks</span></li>
+          <li><span>Kukuřice (konzerva)</span><span class="ing-amount">3 plechovky</span></li>
+          <li><span>Wraps tortilly</span><span class="ing-amount">~45 ks</span></li>
+          <li><span>Olivový olej + koření na kuře</span><span class="ing-amount">podle chuti</span></li>
+          <li><span><strong>— JOGURTOVÝ DRESINK —</strong></span><span class="ing-amount"></span></li>
+          <li><span>Bílý jogurt</span><span class="ing-amount">1 kg</span></li>
+          <li><span>Česnek</span><span class="ing-amount">4 stroužky</span></li>
+          <li><span>Citronová šťáva</span><span class="ing-amount">2 citrony</span></li>
+          <li><span>Olivový olej</span><span class="ing-amount">4 lžíce</span></li>
+          <li><span>Sůl, pepř, sušená máta nebo pažitka</span><span class="ing-amount">podle chuti</span></li>
+        </ul>
+        <p class="modal-note">📊 Odhad pro 37 lidí · ~1,5 wrapu na osobu · dresink smíchej, nech odležet</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: PALAČINKY ========== -->
+  <div class="modal-overlay" id="modal-palacinky">
+    <div class="modal-box">
+      <div class="modal-title">🥞 Recept: Palačinky 🥞</div>
+      <button class="modal-close" onclick="closeModal('modal-palacinky')">✖</button>
+      <div class="modal-body">
+        <a class="modal-source-link"
+           href="https://www.vareni.cz/recepty/palacinky/"
+           target="_blank" rel="noopener">
+          🔗 Původní recept (15 ks) na vareni.cz
+        </a>
+
+        <div class="modal-section-title">🛒 Ingredience pro 60 palačinek</div>
+        <ul class="modal-ing-list">
+          <li><span>Hladká mouka</span><span class="ing-amount">800 g</span></li>
+          <li><span>Vejce</span><span class="ing-amount">8 ks</span></li>
+          <li><span>Mléko</span><span class="ing-amount">1,6 litru</span></li>
+          <li><span>Sůl</span><span class="ing-amount">4 špetky</span></li>
+          <li><span>Olej na smažení</span><span class="ing-amount">~200 ml</span></li>
+        </ul>
+        <p class="modal-note">📊 Přepočteno: originál ~15 ks × 4 = 60 palačinek</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: TĚSTOVINY ========== -->
+  <div class="modal-overlay" id="modal-testoviny">
+    <div class="modal-box">
+      <div class="modal-title">🍝 Recept: Těstoviny s červenou omáčkou ze zeleniny 🍝</div>
+      <button class="modal-close" onclick="closeModal('modal-testoviny')">✖</button>
+      <div class="modal-body">
+        <div class="modal-section-title">🛒 Ingredience pro 37 lidí</div>
+        <ul class="modal-ing-list">
+          <li><span>Těstoviny (penne / fusilli)</span><span class="ing-amount">4,5 kg</span></li>
+          <li><span>Cukety</span><span class="ing-amount">6 ks (střední)</span></li>
+          <li><span>Papriky (červené)</span><span class="ing-amount">6 ks</span></li>
+          <li><span>Mrkev</span><span class="ing-amount">6 ks</span></li>
+          <li><span>Celer (stonkový)</span><span class="ing-amount">1 menší hlava</span></li>
+          <li><span>Cibule</span><span class="ing-amount">5 ks</span></li>
+          <li><span>Česnek</span><span class="ing-amount">8 stroužků</span></li>
+          <li><span>Rajčata (konzerva, krájená)</span><span class="ing-amount">6 × 400g plechovka</span></li>
+          <li><span>Rajčatový protlak</span><span class="ing-amount">3 lžíce</span></li>
+          <li><span>Olivový olej</span><span class="ing-amount">~100 ml</span></li>
+          <li><span>Sůl, pepř, oregano, bazalka</span><span class="ing-amount">podle chuti</span></li>
+          <li><span>Parmezán / sýr na posypání</span><span class="ing-amount">400 g</span></li>
+        </ul>
+        <p class="modal-note">📊 Odhad ~120 g těstovin / osobu · zeleninu orestuj, zalij rajčaty, vař 20 min</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: ZAPEČENÉ BRAMBORY ========== -->
+  <div class="modal-overlay" id="modal-brambory">
+    <div class="modal-box">
+      <div class="modal-title">🥔 Recept: Zapečené brambory 🥔</div>
+      <button class="modal-close" onclick="closeModal('modal-brambory')">✖</button>
+      <div class="modal-body">
+        <a class="modal-source-link"
+           href="https://fresh.iprima.cz/francouzske-brambory-podle-romana-vanka"
+           target="_blank" rel="noopener">
+          🔗 Původní recept (4 porce) na Prima Fresh
+        </a>
+
+        <div class="modal-section-title">🛒 Ingredience pro 37 lidí <span class="ing-note">(bez vajec)</span></div>
+        <ul class="modal-ing-list">
+          <li><span>Brambory</span><span class="ing-amount">11 kg</span></li>
+          <li><span>Uzené maso</span><span class="ing-amount">3,5 kg</span></li>
+          <li><span>Smetana ke šlehání</span><span class="ing-amount">1,85 litru</span></li>
+          <li><span>Cibule</span><span class="ing-amount">6 ks</span></li>
+          <li><span>Česnek</span><span class="ing-amount">1 hlava</span></li>
+          <li><span>Strouhaný sýr (Eidam / Gouda)</span><span class="ing-amount">800 g</span></li>
+          <li><span>Máslo na vymazání pekáčů</span><span class="ing-amount">~100 g</span></li>
+          <li><span>Sůl, pepř, muškátový oříšek</span><span class="ing-amount">podle chuti</span></li>
+        </ul>
+        <p class="modal-note">📊 Přepočteno z receptu na 4 porce × 9,25 pro 37 lidí · vejce vynechána · ~300 g brambor/osoba</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== MODAL: NAKUPNI SEZNAM ========== -->
+  <div class="modal-overlay" id="modal-shopping">
+    <div class="modal-box" style="max-width:720px;">
+      <div class="modal-title">🛒 NÁKUPNÍ SEZNAM – CELÝ TÁBOR 🛒</div>
+      <button class="modal-close" onclick="closeModal('modal-shopping')">✖</button>
+      <div class="modal-body">
+        <p class="modal-note" style="margin-top:0; margin-bottom:12px;">📌 Všechny ingredience z receptů + extra položky. Duplicity sloučeny.</p>
+
+        <div class="shop-category">🥩 MASO</div>
+        <ul class="modal-ing-list">
+          <li><span>Kuřecí prsa <span class="shop-note">(gnocchi 17 ks + wrapy 13 ks)</span></span><span class="ing-amount">30 ks</span></li>
+          <li><span>Uzené maso <span class="shop-note">(zapečené brambory)</span></span><span class="ing-amount">3,5 kg</span></li>
+          <li><span>Buřty</span><span class="ing-amount">47 ks</span></li>
+          <li><span>Párky (hot dog)</span><span class="ing-amount">35 ks</span></li>
+          <li><span>Zelenina ke grilování</span><span class="ing-amount">dle výběru / akce</span></li>
+        </ul>
+
+        <div class="shop-category">🧀 MLÉČNÉ VÝROBKY &amp; VEJCE</div>
+        <ul class="modal-ing-list">
+          <li><span>Mléko <span class="shop-note">(buchty 1,1 l + palačinky 1,6 l + extra 9 l)</span></span><span class="ing-amount">~12 l</span></li>
+          <li><span>Vejce <span class="shop-note">(buchty 18 + palačinky 8 + extra 2)</span></span><span class="ing-amount">28 ks</span></li>
+          <li><span>Máslo <span class="shop-note">(buchty 600 g + brambory 100 g + extra 50 g)</span></span><span class="ing-amount">750 g</span></li>
+          <li><span>Smetana ke šlehání <span class="shop-note">(gnocchi 2,1 l + brambory 1,85 l)</span></span><span class="ing-amount">~4 l</span></li>
+          <li><span>Měkký tvaroh <span class="shop-note">(buchty)</span></span><span class="ing-amount">2,25 kg</span></li>
+          <li><span>Mozzarella <span class="shop-note">(gnocchi)</span></span><span class="ing-amount">415 g</span></li>
+          <li><span>Strouhaný sýr Eidam/Gouda <span class="shop-note">(zapečené brambory)</span></span><span class="ing-amount">800 g</span></li>
+          <li><span>Parmezán / sýr na těstoviny</span><span class="ing-amount">400 g</span></li>
+          <li><span>Bílý jogurt <span class="shop-note">(dresink na wrapy)</span></span><span class="ing-amount">1 kg</span></li>
+          <li><span>Jogurt (individuální)</span><span class="ing-amount">35 ks</span></li>
+          <li><span>Vanilkový cukr <span class="shop-note">(buchty – těsto + náplň)</span></span><span class="ing-amount">9 sáčků</span></li>
+        </ul>
+
+        <div class="shop-category">🌾 MOUKY, SUROVINY &amp; PEČIVO</div>
+        <ul class="modal-ing-list">
+          <li><span>Hladká mouka <span class="shop-note">(buchty 2,25 kg + palačinky 800 g)</span></span><span class="ing-amount">3,05 kg</span></li>
+          <li><span>Polohrubá mouka</span><span class="ing-amount">500 g</span></li>
+          <li><span>Čerstvé droždí <span class="shop-note">(buchty 135 g ≈ 3 kostky + extra 1 kostka)</span></span><span class="ing-amount">~4 kostky (180 g)</span></li>
+          <li><span>Krupicový cukr <span class="shop-note">(buchty těsto + náplň)</span></span><span class="ing-amount">~600 g</span></li>
+          <li><span>Gnocchi</span><span class="ing-amount">4,1 kg</span></li>
+          <li><span>Těstoviny (penne / fusilli)</span><span class="ing-amount">4,5 kg</span></li>
+          <li><span>Wraps tortilly</span><span class="ing-amount">45 ks</span></li>
+          <li><span>Chléb</span><span class="ing-amount">3 pecny (~3–3,5 kg)</span></li>
+          <li><span>Rohlíky</span><span class="ing-amount">36 ks</span></li>
+          <li><span>Müsli</span><span class="ing-amount">1 860 g (~2 kg)</span></li>
+          <li><span>Máslo, cukr, skořice <span class="shop-note">(na potření trdelníků)</span></span><span class="ing-amount">viz recept</span></li>
+        </ul>
+
+        <div class="shop-category">🥦 ZELENINA</div>
+        <ul class="modal-ing-list">
+          <li><span>Cibule <span class="shop-note">(gnocchi 8 + těstoviny 5 + brambory 6)</span></span><span class="ing-amount">19 ks</span></li>
+          <li><span>Cibule / jarní cibulka <span class="shop-note">(wrapy)</span></span><span class="ing-amount">4 ks</span></li>
+          <li><span>Česnek <span class="shop-note">(gnocchi 15 + wrapy 4 + těst. 8 str. + brambory 1 hlava)</span></span><span class="ing-amount">~4 hlavy</span></li>
+          <li><span>Papriky <span class="shop-note">(wrapy 6 ks + těstoviny 6 ks)</span></span><span class="ing-amount">12 ks</span></li>
+          <li><span>Rajčata (čerstvá) <span class="shop-note">(wrapy)</span></span><span class="ing-amount">10 ks</span></li>
+          <li><span>Rajčata konzervovaná, krájená <span class="shop-note">(těstoviny)</span></span><span class="ing-amount">6 × 400 g plechovka</span></li>
+          <li><span>Rajčatový protlak</span><span class="ing-amount">1 sklenice (~200 g)</span></li>
+          <li><span>Okurky <span class="shop-note">(wrapy)</span></span><span class="ing-amount">5 ks</span></li>
+          <li><span>Ledový salát / mix salátů <span class="shop-note">(wrapy)</span></span><span class="ing-amount">4 hlavy</span></li>
+          <li><span>Cukety <span class="shop-note">(těstoviny)</span></span><span class="ing-amount">6 ks</span></li>
+          <li><span>Mrkev <span class="shop-note">(těstoviny)</span></span><span class="ing-amount">6 ks</span></li>
+          <li><span>Celer stonkový <span class="shop-note">(těstoviny)</span></span><span class="ing-amount">1 menší hlava</span></li>
+          <li><span>Kukuřice (konzerva) <span class="shop-note">(wrapy)</span></span><span class="ing-amount">3 plechovky</span></li>
+          <li><span>Mražený špenát <span class="shop-note">(gnocchi)</span></span><span class="ing-amount">1,65 kg</span></li>
+        </ul>
+
+        <div class="shop-category">🍎 OVOCE</div>
+        <ul class="modal-ing-list">
+          <li><span>Jablka</span><span class="ing-amount">35 ks</span></li>
+          <li><span>Banány</span><span class="ing-amount">33 ks</span></li>
+          <li><span>Citrony <span class="shop-note">(dresink na wrapy)</span></span><span class="ing-amount">2 ks</span></li>
+          <li><span>Ovoce na svačinu <span class="shop-note">(meloun nebo co bude v akci)</span></span><span class="ing-amount">35 ks / dle výběru</span></li>
+        </ul>
+
+        <div class="shop-category">🍬 SLADKOSTI &amp; SVAČINY</div>
+        <ul class="modal-ing-list">
+          <li><span>Müsli tyčinka</span><span class="ing-amount">35 ks</span></li>
+          <li><span>Tyčinka (ostatní)</span><span class="ing-amount">37 ks</span></li>
+          <li><span>Tatranka</span><span class="ing-amount">35 ks</span></li>
+          <li><span>Nanuky</span><span class="ing-amount">45 ks</span></li>
+        </ul>
+
+        <div class="shop-category">🧴 OLEJE, OMÁČKY &amp; KOŘENÍ</div>
+        <ul class="modal-ing-list">
+          <li><span>Olivový olej <span class="shop-note">(gnocchi ~255 ml + wrapy ~60 ml + těst. ~100 ml)</span></span><span class="ing-amount">~500 ml (1 láhev)</span></li>
+          <li><span>Olej na smažení <span class="shop-note">(palačinky)</span></span><span class="ing-amount">~200 ml</span></li>
+          <li><span>Kečup</span><span class="ing-amount">2 velké lahve</span></li>
+          <li><span>Hořčice</span><span class="ing-amount">1 velká láhev</span></li>
+          <li><span>Sůl, pepř</span><span class="ing-amount">dostatek</span></li>
+          <li><span>Oregano, bazalka, muškát, máta, pažitka, koření na kuře</span><span class="ing-amount">dle skladiště</span></li>
+          <li><span>Rum <span class="shop-note">(buchty – na potření)</span></span><span class="ing-amount">malá lahvička</span></li>
+        </ul>
+
+        <p class="modal-note">📋 Celkem 33 lidí · Zkontroluj zásoby koření a oleje před nákupem!</p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
